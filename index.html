@@ -9,7 +9,20 @@
     <title>flowers</title>
 </head>
 <body class="container">
+    <section class="landing" id="landing" aria-label="A special question">
+      <div class="landing__backdrop" aria-hidden="true"></div>
+      <div class="landing__content">
+        <p class="landing__line" id="hello-text"></p>
+        <p class="landing__line landing__line--question" id="question-text"></p>
+        <div class="landing__actions" id="landing-actions">
+          <button class="landing__button landing__button--yes" id="yes-button" type="button">Yes</button>
+          <button class="landing__button landing__button--no" id="no-button" type="button">No</button>
+        </div>
+      </div>
+    </section>
+
     <div class="night"></div>
+    <p class="home-message" id="home-message" aria-live="polite"></p>
     <div class="flowers">
       <div class="flower flower--1">
         <div class="flower__leafs flower__leafs--1">
