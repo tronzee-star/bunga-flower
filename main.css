@@ -33,7 +33,7 @@ body {
 
 .flowers {
   position: relative;
-  transform: scale(0.9);
+  transform: scale(1.25);
 }
 
 .flower {
@@ -1330,7 +1330,7 @@ body {
   overflow: hidden;
   color: #fff;
   background: #080d20;
-  transition: opacity 0.8s ease, visibility 0.8s ease;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
 }
 
 @font-face {
@@ -1442,6 +1442,56 @@ body:not(.home) .flowers {
   visibility: hidden;
 }
 
+.side-roses {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.home .side-roses {
+  visibility: visible;
+}
+
+.side-roses__branch {
+  position: absolute;
+  bottom: -3vh;
+  width: clamp(150px, 26vw, 360px);
+  height: min(78vh, 720px);
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
+  opacity: 0;
+  clip-path: inset(100% 0 0);
+}
+
+.home .side-roses__branch {
+  animation: rose-growth 2.8s cubic-bezier(0.22, 0.68, 0.31, 1) both;
+}
+
+.side-roses__branch--left {
+  left: -2vw;
+}
+
+.side-roses__branch--right {
+  right: -2vw;
+  transform: scaleX(-1);
+  animation-delay: 0.45s;
+}
+
+@keyframes rose-growth {
+  from {
+    opacity: 0;
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
 .home-message {
   position: fixed;
   top: clamp(24px, 7vh, 72px);
@@ -1474,6 +1524,10 @@ body:not(.home) .flowers {
 }
 
 @media (max-width: 520px) {
+  .landing__backdrop {
+    background-position: 18% 58%;
+  }
+
   .landing__actions {
     height: 180px;
     margin-top: 1.5rem;
@@ -1488,6 +1542,10 @@ body:not(.home) .flowers {
 @media (prefers-reduced-motion: reduce) {
   .landing__backdrop {
     animation: none;
+  }
+
+  .home .side-roses__branch {
+    animation-duration: 0.01ms;
   }
 
   .landing,

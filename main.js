@@ -7,7 +7,7 @@ const actions = document.getElementById("landing-actions");
 const yesButton = document.getElementById("yes-button");
 const noButton = document.getElementById("no-button");
 const homeMessage = document.getElementById("home-message");
-const homeMessageText = "I knew it, here are some lillies for you";
+const homeMessageText = "I knew it, here are some lillies and roses for you ml";
 let hasEnteredHomepage = false;
 let homeMessageTimer = null;
 let activeTypingTimer = null;
@@ -47,11 +47,25 @@ function stopTyping() {
   }
 }
 
+function speedUpFlowerReveal() {
+  const flowers = document.querySelector(".flowers");
+
+  window.requestAnimationFrame(() => {
+    flowers.getAnimations({ subtree: true }).forEach((animation) => {
+      const timing = animation.effect?.getTiming();
+
+      if (timing && timing.iterations !== Infinity) {
+        animation.updatePlaybackRate(1.35);
+      }
+    });
+  });
+}
+
 async function playGreeting() {
-  await typeText(helloElement, helloText, 85);
-  await new Promise((resolve) => window.setTimeout(resolve, 320));
-  await typeText(questionElement, questionText, 65);
-  await new Promise((resolve) => window.setTimeout(resolve, 280));
+  await typeText(helloElement, helloText, 60);
+  await new Promise((resolve) => window.setTimeout(resolve, 200));
+  await typeText(questionElement, questionText, 48);
+  await new Promise((resolve) => window.setTimeout(resolve, 160));
   actions.classList.add("landing__actions--visible");
 }
 
@@ -64,13 +78,14 @@ function enterHomepage() {
   document.body.classList.add("home");
   document.body.classList.remove("container");
   landing.classList.add("landing--leaving");
+  speedUpFlowerReveal();
 
   homeMessageTimer = window.setTimeout(() => {
     homeMessageTimer = null;
     landing.hidden = true;
     homeMessage.classList.add("home-message--visible");
-    typeText(homeMessage, homeMessageText, 85);
-  }, 800);
+    typeText(homeMessage, homeMessageText, 55);
+  }, 550);
 
   if (window.location.hash !== "#home") {
     window.history.pushState(null, "", "#home");
